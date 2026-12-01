@@ -1,0 +1,49 @@
+services:
+  coap-server:
+    build: .
+    container_name: coap-server
+    hostname: coap-server
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./labs:/workspace/labs
+      - ./captures:/workspace/captures
+    networks:
+      coap_net:
+        ipv4_address: 172.28.0.10
+
+  coap-proxy:
+    build: .
+    container_name: coap-proxy
+    hostname: coap-proxy
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./labs:/workspace/labs
+      - ./captures:/workspace/captures
+    networks:
+      coap_net:
+        ipv4_address: 172.28.0.20
+
+  coap-client:
+    build: .
+    container_name: coap-client
+    hostname: coap-client
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./labs:/workspace/labs
+      - ./captures:/workspace/captures
+    networks:
+      coap_net:
+        ipv4_address: 172.28.0.30
+
+networks:
+  coap_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
